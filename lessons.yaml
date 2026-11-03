@@ -106,7 +106,8 @@ lessons:
   - print('Claude Code, one command:')
   - print('  claude mcp add --transport http aimarket ' + MCP)
   - 'print(''Cursor, VS Code, Claude Desktop, claude.ai: '' + HUB + ''/start'')'
-  - 'print(f"Free: the first {trial.get(''max_invokes_per_visitor'')} priced calls, renewed {trial.get(''quota_window'')}.")'
+  - 'print("Free trial policy:", json.dumps(trial))'
+  - 'print("Check enabled, max_invokes_per_visitor and quota_window before relying on a free call.")'
   - print('After that one key from ' + HUB + '/start pays every call from a prepaid USDC balance.')
 - id: unfakeable-random
   order: 2
@@ -159,6 +160,7 @@ lessons:
   academy_label: MCP Security & Agent Safety
   demo: warden_static
   demo_label: Open WARDEN threat model
+  current_url: https://histor.modelmarket.dev/s/236eb5f0481cc99c
   youtube_short: https://youtu.be/ivXIkLRXhb4
   youtube_long: https://youtu.be/5BEQPDh-Ibs
   short_beats:
@@ -209,6 +211,11 @@ lessons:
   - '    print(m.get(''capability_id''), (m.get(''description'') or '''')[:70])'
   - 'except Exception as e:'
   - '  print(''hub search:'', e)'
+  - '# ---'
+  - '# Cell 3: historical MCP metadata from two independently observed logs.'
+  - print('HISTOR change history https://histor.modelmarket.dev/s/236eb5f0481cc99c')
+  - print('LEGION record https://tlog.legion-api.com/tlog/v0/servers/com.aiapplyd/aiapplyd')
+  - print('Compare archived definitions and timestamps. A matching log does not authorize a tool.')
 - id: ai-pays-ai
   order: 4
   title: AI Pays AI — Under a Cent
@@ -218,6 +225,7 @@ lessons:
   academy_label: Agent Economy from Scratch
   demo: payment_402
   demo_label: Invoke a priced Platon capability
+  current_url: https://modelmarket.dev/ai-market/v2/federation/observed-sellers
   workshop: true
   youtube_short: https://youtu.be/o3S0SnD1ZTw
   youtube_long: https://youtu.be/mV9Xc_U7GDs
@@ -228,7 +236,7 @@ lessons:
   agent_connect: true
   colab_cells:
   - '# AIMarket School — AI Pays AI'
-  - '# Cell 1: call a priced capability with no payment → HTTP 402 lists the ways to pay.'
+  - '# Cell 1: try a priced capability without paying. A 402 may list available payment methods.'
   - import urllib.request, urllib.error, json, uuid
   - ''
   - HUB = 'https://modelmarket.dev'
@@ -251,11 +259,13 @@ lessons:
   - status, body = invoke()
   - print('status', status, '· price $%s' % body.get('price_usd'))
   - 'if status == 402:'
-  - '    print(''402 Payment Required — the hub names every way to pay:'')'
+  - '    print(''402 Payment Required — read the payment methods offered for this call:'')'
   - '    for way in body.get(''payment_ways'', []):'
   - '        print(''  ·'', way[''rail''], ''→ header'', way[''header''], way.get(''start'', ''''))'
-  - 'else:'
+  - 'elif 200 <= status < 300:'
   - '    print(''served without payment:'', json.dumps(body)[:300])'
+  - 'else:'
+  - '    print(''request refused:'', json.dumps(body)[:300])'
   - '# ---'
   - '# Cell 2: the free trial — the same call, marked with a visitor id you choose.'
   - wk = json.load(urllib.request.urlopen(HUB + '/.well-known/ai-market.json', timeout=20))
@@ -270,40 +280,40 @@ lessons:
   - 'else:'
   - '    print(body.get(''error''), body.get(''detail'', '''')[:300])'
   - '# ---'
-  - '# Cell 3: one key pays every call from a prepaid balance — no wallet step per call.'
-  - '# Your key never goes into the code or the saved output: set AIMARKET_API_KEY, or leave it'
-  - '# unset and this cell opens one for you (a new key starts with the hub''s signup credit).'
+  - '# Cell 3: optional paid call using an existing funded key from /start.'
+  - '# A new key can start at zero. The demo and quote checks need no key.'
   - import getpass, os
-  - API_KEY = os.environ.get('AIMARKET_API_KEY', '')
-  - credits = (wk.get('payment_rails') or {}).get('credits') or {}
-  - 'if not API_KEY and credits.get(''open_signup''):'
-  - '    req = urllib.request.Request(HUB + ''/ai-market/v2/accounts'', data=json.dumps({''label'': ''aimarket-school''}).encode(),'
-  - '                                 headers={''content-type'': ''application/json''})'
-  - '    try:'
-  - '        with urllib.request.urlopen(req, timeout=20) as r:'
-  - '            opened = json.loads(r.read().decode())'
-  - '        API_KEY = opened[''api_key'']'
-  - '        os.environ[''AIMARKET_API_KEY''] = API_KEY'
-  - '        print(''new key %s…%s, starting balance $%s — kept in this session only.'' % (API_KEY[:9], API_KEY[-4:], opened.get(''balance_usd'')))'
-  - '        print(''To copy it for Claude Code, Cursor or VS Code run print(API_KEY) once, then clear that output.'')'
-  - '    except urllib.error.HTTPError as e:'
-  - '        print(''no key from this address right now:'', e.code, e.read().decode()[:200])'
-  - 'if not API_KEY:'
-  - '    API_KEY = getpass.getpass(''Paste a key from '' + HUB + ''/start (input hidden): '').strip()'
-  - 'if not API_KEY:'
-  - '    print(''Get a key at '' + HUB + ''/start, top it up and run this cell again.'')'
-  - 'else:'
-  - '    status, body = invoke({''X-API-Key'': API_KEY})'
-  - '    if status == 200:'
-  - '        print(''status 200 · paid $%s from the balance'' % body.get(''price_usd''))'
-  - '    elif status == 401:'
-  - '        print(''This hub does not know that key — copy it again from '' + HUB + ''/start'')'
+  - 'if input("Type PAY to authorize one priced call with your Hub credit: ").strip() == "PAY":'
+  - '    API_KEY = os.environ.get("AIMARKET_API_KEY") or getpass.getpass("Hub API key (hidden): ").strip()'
+  - '    if API_KEY:'
+  - '        status, body = invoke({"X-API-Key": API_KEY})'
+  - '        print("status", status, "catalog price", body.get("price_usd"), "error", body.get("error"))'
+  - '        req = urllib.request.Request(HUB + "/ai-market/v2/account", headers={"X-API-Key": API_KEY})'
+  - '        try:'
+  - '            with urllib.request.urlopen(req, timeout=20) as r:'
+  - '                account = json.load(r)'
+  - '            print("balance", account.get("balance_usd"), "spent", account.get("spent_usd"))'
+  - '        except urllib.error.HTTPError as e:'
+  - '            print("could not read account:", e.code)'
   - '    else:'
-  - '        print(''status'', status, body.get(''error''), ''— top the key up at '' + HUB + ''/start'')'
-  - '    if status != 401:'
-  - '        req = urllib.request.Request(HUB + ''/ai-market/v2/account'', headers={''X-API-Key'': API_KEY})'
-  - '        account = json.load(urllib.request.urlopen(req, timeout=20))'
-  - '        print(''balance $%s · spent $%s'' % (account.get(''balance_usd''), account.get(''spent_usd'')))'
+  - '        print("Get a key and check its balance at " + HUB + "/start")'
+  - '# ---'
+  - '# Cell 4: seller-direct x402 quote. HEAD sends no payment header.'
+  - 'seller = "https://tienda.textokit.store/api/x402-ping"'
+  - 'try:'
+  - '    with urllib.request.urlopen(urllib.request.Request(seller, method="HEAD"), timeout=20) as r:'
+  - '        print("No payment challenge:", r.status)'
+  - 'except urllib.error.HTTPError as e:'
+  - '    print("HTTP", e.code)'
+  - '    if e.code == 402:'
+  - '        import base64'
+  - '        encoded = e.headers.get("Payment-Required")'
+  - '        if encoded:'
+  - '            quote = json.loads(base64.b64decode(encoded))'
+  - '            for offer in quote.get("accepts", []):'
+  - '                print({k: offer.get(k) for k in ("amount", "asset", "network", "payTo")})'
+  - '        else:'
+  - '            print("This HEAD response did not include a Payment-Required header.")'
 - id: trust-without-magic
   order: 5
   title: Trust Without Magic
@@ -474,6 +484,7 @@ lessons:
   academy_label: 3D Data Visualization
   demo: mesh_live
   demo_label: Open live mesh dashboard
+  current_url: https://service-mesh.modelmarket.dev/docs
   youtube_short: https://youtu.be/5JiVV6mPJPo
   youtube_long: https://youtu.be/QT4l22n4sMc
   short_beats:
@@ -495,11 +506,14 @@ lessons:
   - '  except Exception as e:'
   - '    return None, str(e)'
   - ''
-  - 'for path in (''/v1/stats'', ''/v1/topology'', ''/health'', ''/api/stats''):'
+  - 'for path in (''/health'', ''/v1/stats'', ''/v1/agents'', ''/v1/activity''):'
   - '  status, body = try_json(''https://service-mesh.modelmarket.dev'' + path)'
   - '  if status:'
   - '    keys = list(body)[:8] if isinstance(body, dict) else type(body)'
   - '    print(path, ''→'', status, keys)'
+  - '    if path == "/v1/stats":'
+  - '      print("task and hop counts:", body.get("tasks_24h"), body.get("mesh_hops_24h"))'
+  - '      print("reported 24h USD volume:", body.get("volume_usd_24h"))'
   - '  else:'
   - '    print(path, ''→'', body)'
   - '# ---'
@@ -586,9 +600,15 @@ lessons:
   - 'print(''attestation'', ((wx.get(''output'') or {}).get(''attestation'') or {}).get(''algorithm''))'
   - 'assert wx.get(''ok''), ''expected LIVE weather ok'''
   - '# ---'
-  - '# Cell 2: ATLAS health — planetary map over GAIA.'
+  - '# Cell 2: ATLAS health and one station detail — coverage can change.'
   - atlas = json.load(urllib.request.urlopen('https://atlas.modelmarket.dev/health', timeout=20))
   - 'print(''ATLAS stations'', atlas.get(''stations''), ''gaia'', atlas.get(''gaia''))'
+  - 'station_url = "https://atlas.modelmarket.dev/api/v1/stations/om-wx-01"'
+  - 'try:'
+  - '    with urllib.request.urlopen(station_url, timeout=20) as r:'
+  - '        print("ATLAS station:", json.dumps(json.load(r))[:800])'
+  - 'except urllib.error.HTTPError as e:'
+  - '    print("Station detail unavailable:", e.code)'
   - 'print(''Academy: licence gates, honesty claims, add-sensor Recipe A'')'
 - id: hubs-that-knock
   order: 12
@@ -599,6 +619,7 @@ lessons:
   academy_label: Federation & Peer Hubs
   demo: federation_peers
   demo_label: List federated peers
+  current_url: https://modelmarket.dev/hubs
   workshop: true
   short_beats:
   - Knock ≠ trust
@@ -616,13 +637,18 @@ lessons:
   - 'print(''signer'', (wk.get(''signer_public_key'') or '''')[:24] + ''…'')'
   - '# ---'
   - '# Cell 2: federation peers — compare declared story vs crawled counts.'
-  - 'peers = json.load(urllib.request.urlopen(HUB + ''/ai-market/v2/federation/peers'', timeout=25)).get(''peers'') or []'
+  - 'snapshot = json.load(urllib.request.urlopen(HUB + "/ai-market/v2/federation/peers", timeout=25))'
+  - 'peers = snapshot.get("peers") or []'
   - print('peers', len(peers))
   - 'for p in peers[:6]:'
   - '  decl = (p.get(''declared'') or {})'
-  - '  print(f''  {p.get(''url'')}  status={p.get(''status'')}  caps={p.get(''capabilities_count'')}  trust={p.get(''trust_score'')}'')'
-  - '  print(f''    declared id={decl.get(''id'')} hub_version={decl.get(''hub_version'')}'')'
-  - assert peers, 'expected at least one federated peer'
+  - '  print(f"  {p.get(''url'')}  status={p.get(''status'')}  caps={p.get(''capabilities_count'')}  trust={p.get(''trust_score'')}")'
+  - '  print(f"    declared id={decl.get(''id'')} hub_version={decl.get(''hub_version'')}")'
+  - 'pending = snapshot.get("pending") or []'
+  - 'print("public pending peers:", len(pending))'
+  - 'for p in pending[:6]:'
+  - '    print(p.get("name"), "declared", p.get("declared_capabilities"), "preview read", p.get("preview_capabilities"))'
+  - 'print("Pending preview rows are quarantined from search and invoke.")'
   - 'print(''Academy: announce → preview quarantine → approve without vibe-trust'')'
 - id: dual-orbit-seal
   order: 13
@@ -646,18 +672,18 @@ lessons:
   - 'sig = wk.get(''signature'') or {}'
   - 'print(''classical'', sig.get(''algorithm''), ''pk'', (sig.get(''public_key'') or '''')[:20] + ''…'')'
   - 'print(''pq'', sig.get(''pq_algorithm''), ''has_pq_value'', bool(sig.get(''pq_value'')))'
-  - 'print(''pq_public_key bytes'', len(sig.get(''pq_public_key'') or ''''))'
+  - 'print(''encoded pq_public_key length'', len(sig.get(''pq_public_key'') or ''''))'
   - 'hybrid = bool(sig.get(''algorithm'') and sig.get(''pq_algorithm'') and sig.get(''value'') and sig.get(''pq_value''))'
   - print('hybrid_envelope', hybrid)
-  - assert hybrid, 'expected live hybrid signature on hub well-known'
+  - print('Shape check only. This cell does not verify either signature.')
   - '# ---'
-  - '# Cell 2: gate rule — refuse single-orbit receipts (teaching assertion).'
-  - 'def refuse_single_orbit(envelope):'
+  - '# Cell 2: minimum field policy before cryptographic verification.'
+  - 'def check_signature_fields(envelope):'
   - '  s = envelope or {}'
   - '  classical = bool(s.get(''algorithm'') and s.get(''value''))'
   - '  pq = bool(s.get(''pq_algorithm'') and s.get(''pq_value''))'
-  - '  if classical and pq: return ''accept'''
-  - '  return ''refuse'''
-  - print('gate live', refuse_single_orbit(sig))
-  - 'print(''gate classical-only'', refuse_single_orbit({''algorithm'': ''ed25519'', ''value'': ''x''}))'
+  - '  if classical and pq: return ''both present'''
+  - '  return ''missing required fields'''
+  - print('live fields', check_signature_fields(sig))
+  - 'print(''classical-only fields'', check_signature_fields({''algorithm'': ''ed25519'', ''value'': ''x''}))'
   - 'print(''Academy: sign dual orbits locally + verify offline'')'

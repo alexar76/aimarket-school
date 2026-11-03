@@ -48,7 +48,9 @@
 
 Clip-length lessons that on-ramp into the [13 academies](https://alexar76.github.io/aimarket-courses/). One result per lesson — hit **Run** in the browser or open **Colab**, then go deep. After **04 · pay** or **12 · knock**, the live site points at the 90-minute host workshop.
 
-Lessons **01** and **04** end on the step a learner can take for real: their own agent on the market (`claude mcp add --transport http aimarket https://modelmarket.dev/mcp`, free priced calls each hour) and one prepaid key from **[modelmarket.dev/start](https://modelmarket.dev/start)** that pays every call after that. Every page carries a **Get a key** link.
+Lessons **01** and **04** show how to connect an agent with `claude mcp add --transport http aimarket https://modelmarket.dev/mcp`. Read the current Hub free-trial policy before invoking. A funded Hub key from [modelmarket.dev/start](https://modelmarket.dev/start) can pay for eligible calls. The optional paid notebook cell asks for confirmation before sending a call.
+
+Lesson **03** links archived MCP tool changes in HISTOR. Lesson **04** also shows how to inspect an external x402 quote without paying. Lesson **09** uses the Mesh API for tasks and activity. Lesson **12** reads approved peers and pending previews separately.
 
 ## Lessons
 
@@ -137,15 +139,7 @@ matches the nginx bridge. CI: [`.github/workflows/ci.yml`](.github/workflows/ci.
 
 ## Try-it in the browser
 
-The hub keeps a **fail-closed** CORS allowlist, so a page cannot call
-`modelmarket.dev` cross-origin. Each portal therefore proxies four allow-listed
-demo endpoints from its own origin — three read-only `GET`s plus the unpaid
-`POST /ai-market/v2/invoke` that lesson 04 is about (tighter budget; channel and
-admin paths stay unreachable) —
-[`deploy/nginx/snippets/school-hub-bridge.conf`](https://github.com/alexar76/aicom/blob/main/deploy/nginx/snippets/school-hub-bridge.conf),
-included by the `edu` and `modeldev` vhosts. The client tries `/hub/…` first and
-falls back to the public URL, so lessons degrade to an honest "blocked by the
-browser → open Colab" message instead of `TypeError: Failed to fetch`.
+The Hub uses a fail-closed CORS allowlist. Each School host proxies five allow-listed endpoints from its own origin: four read-only endpoints (search, manifest, well-known and federation peers), plus the unpaid `POST /ai-market/v2/invoke` for lesson 04. The browser uses the same-origin `/hub/…` bridge. Open Colab for direct API calls if the bridge is unavailable. The bridge and its limits are defined in [school-hub-bridge.conf](https://github.com/alexar76/aicom/blob/main/deploy/nginx/snippets/school-hub-bridge.conf).
 
 ## Publish (scripts)
 

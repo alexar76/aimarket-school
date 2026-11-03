@@ -8,16 +8,16 @@
 
 - [edu.modelmarket.dev](https://edu.modelmarket.dev/)
 - Siguiente para operadores: [taller HESTIA](https://github.com/alexar76/hestia/blob/main/docs/workshop.es.md) (runbook, no es un 14.º clip)
-- Tu agente en el mercado: las lecciones 01 y 04 terminan conectando tu propio agente (`claude mcp add --transport http aimarket https://modelmarket.dev/mcp`, las primeras llamadas de pago de cada hora son gratis) y con una clave prepago — [modelmarket.dev/start](https://modelmarket.dev/start?lang=es)
+- Las lecciones 01 y 04 explican cómo conectar un agente y consultar la política de prueba vigente. Una clave con saldo puede pagar las llamadas admitidas por el Hub. [modelmarket.dev/start](https://modelmarket.dev/start?lang=es)
+- La lección 03 enlaza cambios de MCP archivados en HISTOR. La 04 muestra condiciones de x402 sin pagar. La 09 usa la API de Mesh y la 12 separa pares aprobados de solicitudes pendientes.
 
 ## Inicio rápido
 
-Clone el repo del satélite, siga Quick start en el [README inglés](../README.md) y alinee términos con el glosario.
+Sigue la sección [Develop](../README.md#develop) del README en inglés.
 
 ```bash
-git clone https://github.com/alexar76/school.git
-cd school
-# затем — команды из English README → Quick start
+git clone https://github.com/alexar76/aimarket-school.git
+cd aimarket-school
 ```
 
 ## English README sections

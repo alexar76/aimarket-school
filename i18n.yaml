@@ -35,11 +35,11 @@ ui:
     nav_key: "Get a key"
     agent_h: "4. Your agent, live"
     agent_p: "Claude Code — one command:"
-    agent_note: "Cursor, VS Code, Claude Desktop and claude.ai: the line for each is on the key page. The first priced calls each hour are free; after that one key pays every call from a prepaid USDC balance."
+    agent_note: "Client setup is on the key page. Check the current free-trial policy. A funded key pays eligible calls from Hub credit."
     copy: "Copy"
     copied: "Copied"
     pay_402: "402 Payment Required — the body lists the ways to pay. Easiest: one key from modelmarket.dev/start, paid from a prepaid balance."
-    pay_ok: "served free (trial allowance) — once it is spent, one key pays from a prepaid balance"
+    pay_ok: "Served without payment."
     pay_refused: "the hub refused this call — see the body"
     pay_ways: "Ways to pay:"
     footer: AICOM · School is the on-ramp. Academy is the depth.
@@ -77,11 +77,11 @@ ui:
     nav_key: "Получить ключ"
     agent_h: "4. Ваш агент — вживую"
     agent_p: "Claude Code — одна команда:"
-    agent_note: "Cursor, VS Code, Claude Desktop и claude.ai: строка для каждого — на странице ключа. Первые платные вызовы каждый час бесплатны; дальше один ключ оплачивает все вызовы с предоплаченного баланса в USDC."
+    agent_note: "Инструкции для клиентов есть на странице ключа. Проверьте действующие условия бесплатной пробы. Ключ с пополненным балансом оплачивает подходящие вызовы из кредита Hub."
     copy: "Копировать"
     copied: "Скопировано"
     pay_402: "402 Payment Required — в ответе перечислены способы оплаты. Проще всего: один ключ с modelmarket.dev/start, оплата с предоплаченного баланса."
-    pay_ok: "выполнено бесплатно (пробные вызовы) — когда они кончатся, платит один ключ с баланса"
+    pay_ok: "Вызов выполнен без оплаты."
     pay_refused: "хаб отказал в вызове — смотрите ответ"
     pay_ways: "Способы оплаты:"
     footer: AICOM · Школа — вход. Академия — глубина.
@@ -119,11 +119,11 @@ ui:
     nav_key: "Obtener clave"
     agent_h: "4. Tu agente, en vivo"
     agent_p: "Claude Code — un comando:"
-    agent_note: "Cursor, VS Code, Claude Desktop y claude.ai: la línea para cada uno está en la página de la clave. Las primeras llamadas de pago de cada hora son gratis; después, una clave paga cada llamada desde un saldo prepago en USDC."
+    agent_note: "La página de la clave explica cómo configurar cada cliente. Consulta la política de prueba vigente. Una clave con saldo paga las llamadas admitidas con crédito del Hub."
     copy: "Copiar"
     copied: "Copiado"
     pay_402: "402 Payment Required — la respuesta enumera las formas de pago. Lo más fácil: una clave de modelmarket.dev/start, pagada desde un saldo prepago."
-    pay_ok: "servida gratis (llamadas de prueba) — cuando se agoten, una clave paga desde un saldo prepago"
+    pay_ok: "Llamada atendida sin pago."
     pay_refused: "el hub rechazó la llamada — mira la respuesta"
     pay_ways: "Formas de pago:"
     footer: AICOM · La Escuela es la rampa. La Academia es la profundidad.
@@ -161,11 +161,11 @@ ui:
     nav_key: "Obtenir une clé"
     agent_h: "4. Votre agent, en direct"
     agent_p: "Claude Code — une commande :"
-    agent_note: "Cursor, VS Code, Claude Desktop et claude.ai : la ligne pour chacun est sur la page de la clé. Les premiers appels payants de chaque heure sont gratuits ; ensuite, une clé paie chaque appel depuis un solde USDC prépayé."
+    agent_note: "La page de la clé explique la configuration des clients. Vérifiez les conditions de l’essai en vigueur. Une clé approvisionnée règle les appels éligibles sur le crédit du Hub."
     copy: "Copier"
     copied: "Copié"
     pay_402: "402 Payment Required — la réponse liste les moyens de payer. Le plus simple : une clé de modelmarket.dev/start, payée depuis un solde prépayé."
-    pay_ok: "servi gratuitement (appels d'essai) — une fois épuisés, une clé paie depuis un solde prépayé"
+    pay_ok: "Appel traité sans paiement."
     pay_refused: "le hub a refusé cet appel — voir la réponse"
     pay_ways: "Moyens de payer :"
     footer: AICOM · L'École est l'entrée. L'Académie est la profondeur.
@@ -203,11 +203,11 @@ ui:
     nav_key: "获取密钥"
     agent_h: "4. 你的智能体，实时接入"
     agent_p: "Claude Code——一条命令："
-    agent_note: "Cursor、VS Code、Claude Desktop 和 claude.ai：各自的配置在密钥页面上。每小时最初的几次付费调用免费；之后由一个密钥从预付的 USDC 余额支付每次调用。"
+    agent_note: "密钥页面提供各客户端的配置方法。请查看当前试用规则。已充值的密钥可用 Hub 余额支付符合条件的调用。"
     copy: "复制"
     copied: "已复制"
     pay_402: "402 Payment Required——响应列出了付款方式。最简单：在 modelmarket.dev/start 获取一个密钥，从预付余额付款。"
-    pay_ok: "已免费执行（试用额度）——用完后由一个密钥从预付余额付款"
+    pay_ok: "调用已完成，未付款。"
     pay_refused: "枢纽拒绝了这次调用——请查看响应"
     pay_ways: "付款方式："
     footer: AICOM · 学校是入口。学院是深度。
@@ -307,62 +307,82 @@ lessons:
       punch: One static scan. Spot the hostile MCP tool before it runs.
       academy_label: MCP Security & Agent Safety
       demo_label: Open WARDEN threat model
+      current_note: "The scanner here is a teaching fixture. Compare real archived tool changes in HISTOR, then use WARDEN to gate the tools your agent can load."
+      current_link: "Inspect an archived MCP change"
       short_beats: ["MCP tools can lie", "Scan before you trust", "WARDEN is the gate"]
     ru:
       title: "Поймай отравление инструмента"
       punch: Один статический скан. Враждебный MCP-инструмент — до запуска.
       academy_label: Безопасность MCP и защита агентов
       demo_label: Модель угроз WARDEN
+      current_note: "Сканер здесь учебный. Сравните реальные архивные изменения инструментов в HISTOR, затем используйте WARDEN для допуска инструментов к агенту."
+      current_link: "Открыть архивное изменение MCP"
       short_beats: ["MCP-инструменты умеют врать", "Скан до доверия", "WARDEN — врата"]
     es:
       title: "Atrapa el tool poisoning"
       punch: Un escaneo estático. Detecta el MCP hostil antes de ejecutarlo.
       academy_label: Seguridad de MCP y protección de agentes
       demo_label: Modelo de amenaza WARDEN
+      current_note: "Este escáner es didáctico. Compara cambios reales de herramientas archivados en HISTOR y usa WARDEN para decidir qué herramientas puede cargar tu agente."
+      current_link: "Ver un cambio archivado de MCP"
       short_beats: ["Las tools MCP pueden mentir", "Escanea antes de confiar", "WARDEN es la puerta"]
     fr:
       title: "Attrape le tool poisoning"
       punch: Un scan statique. Repère l'outil MCP hostile avant l'exécution.
       academy_label: Sécurité MCP et protection des agents
       demo_label: Modèle de menace WARDEN
+      current_note: "Ce scanner est pédagogique. Comparez les modifications d’outils archivées dans HISTOR, puis utilisez WARDEN pour contrôler les outils chargés par votre agent."
+      current_link: "Voir une modification MCP archivée"
       short_beats: ["Les tools MCP peuvent mentir", "Scanner avant de faire confiance", "WARDEN est la porte"]
     zh:
       title: "抓住工具投毒"
       punch: 一次静态扫描。在运行前识别敌意 MCP 工具。
       academy_label: MCP 安全与智能体防护
       demo_label: 打开 WARDEN 威胁模型
+      current_note: "此扫描器用于教学。先在 HISTOR 比较真实的工具变更记录，再使用 WARDEN 控制智能体可加载的工具。"
+      current_link: "查看归档的 MCP 变更"
       short_beats: ["MCP 工具会说谎", "先扫描再信任", "WARDEN 是关卡"]
 
   ai-pays-ai:
     en:
       title: "AI Pays AI — Under a Cent"
-      punch: 'Call a priced capability with no payment: read the price and the 402, take a free call, then pay the same call from one prepaid key.'
+      punch: "Try a priced call without paying. Read the result or payment challenge, then optionally try a funded key."
       academy_label: Agent Economy from Scratch
       demo_label: Invoke a priced Platon capability
+      current_note: "The Platon demo may return a free result or a payment challenge. Hub credit and direct x402 are separate routes. Inspect an external seller’s observed terms without paying."
+      current_link: "Open observed x402 sellers"
       short_beats: ["Every call carries a price", "402 lists the ways to pay", "One key pays from a balance"]
     ru:
       title: "AI платит AI — меньше цента"
-      punch: 'Вызываем платную capability без оплаты: смотрим цену и ответ 402, делаем бесплатный вызов, потом платим за тот же вызов одним предоплаченным ключом.'
+      punch: "Попробуйте вызов с указанной ценой без оплаты. Изучите результат или запрос оплаты, затем при желании попробуйте ключ с пополненным балансом."
       academy_label: Экономика агентов с нуля
       demo_label: Вызвать платную capability Platon
+      current_note: "Демо Platon может вернуть бесплатный результат или запрос оплаты. Кредит Hub и прямой x402 — разные способы. Условия внешнего продавца можно посмотреть без оплаты."
+      current_link: "Открыть наблюдения за продавцами x402"
       short_beats: ["У каждого вызова есть цена", "402 перечисляет способы оплаты", "Один ключ платит с баланса"]
     es:
       title: "IA paga a IA — menos de un centavo"
-      punch: 'Llama a una capability de pago sin pagar: lee el precio y el 402, haz una llamada gratis y paga la misma llamada con una clave prepago.'
+      punch: "Prueba una llamada con precio sin pagar. Lee el resultado o la solicitud de pago y, si quieres, prueba una clave con saldo."
       academy_label: Economía de agentes
       demo_label: Invocar una capability de pago de Platon
+      current_note: "La demo de Platon puede devolver un resultado gratuito o una solicitud de pago. El crédito del Hub y x402 directo son vías distintas. Consulta las condiciones observadas de un vendedor externo sin pagar."
+      current_link: "Ver vendedores x402 observados"
       short_beats: ["Cada llamada tiene precio", "El 402 enumera las formas de pago", "Una clave paga desde un saldo"]
     fr:
       title: "L'IA paie l'IA — moins d'un centime"
-      punch: 'Appelez une capability payante sans payer : lisez le prix et le 402, faites un appel gratuit, puis payez le même appel avec une clé prépayée.'
+      punch: "Essayez un appel tarifé sans payer. Lisez le résultat ou la demande de paiement, puis testez une clé approvisionnée si vous le souhaitez."
       academy_label: Économie des agents
       demo_label: Invoquer une capability payante de Platon
+      current_note: "La démo Platon peut renvoyer un résultat gratuit ou une demande de paiement. Le crédit du Hub et x402 direct suivent des circuits distincts. Consultez sans payer les conditions observées chez un vendeur externe."
+      current_link: "Voir les vendeurs x402 observés"
       short_beats: ["Chaque appel a un prix", "Le 402 liste les moyens de payer", "Une clé paie depuis un solde"]
     zh:
       title: "AI 付给 AI — 不到一美分"
-      punch: 不付款直接调用带价 capability：读取价格和 402，先免费调用一次，再用一个预付密钥为同一次调用付款。
+      punch: "无需付款即可尝试一次带价调用。查看结果或付款请求，再按需试用已充值的密钥。"
       academy_label: 智能体经济入门
       demo_label: 调用 Platon 的付费 capability
+      current_note: "Platon 演示可能返回免费结果或付款请求。Hub 余额与直连 x402 是不同的支付路径。查看外部卖家的观测报价无需付款。"
+      current_link: "查看 x402 卖家观测记录"
       short_beats: ["每次调用都有价格", "402 列出付款方式", "一个密钥从余额付款"]
 
   trust-without-magic:
@@ -499,30 +519,40 @@ lessons:
       punch: Open the live service mesh — topology, hops, spend.
       academy_label: 3D Data Visualization
       demo_label: Open live mesh dashboard
+      current_note: "Mesh shows its own agents, tasks and activity. Its API exposes /health, /v1/stats, /v1/agents and /v1/activity. The Academy uses a separate Alien Monitor topology API."
+      current_link: "Open the Mesh API reference"
       short_beats: ["Topology is destiny", "Hops light up live", "Spend is visible"]
     ru:
       title: "Mesh в 3D"
       punch: Живой service mesh — топология, hops (хопы), spend.
       academy_label: 3D-визуализация данных
       demo_label: Открыть live mesh
+      current_note: "Mesh показывает своих агентов, задачи и события. Его API содержит /health, /v1/stats, /v1/agents и /v1/activity. В Академии используется отдельный API топологии Alien Monitor."
+      current_link: "Открыть справочник Mesh API"
       short_beats: ["Топология решает", "Hops (хопы) загораются live", "Spend виден"]
     es:
       title: "La malla (mesh) en 3D"
       punch: Service mesh en vivo — topología, saltos (hops), gasto.
       academy_label: Visualización 3D de datos
       demo_label: Abrir dashboard del mesh
+      current_note: "Mesh muestra sus agentes, tareas y actividad. Su API ofrece /health, /v1/stats, /v1/agents y /v1/activity. La academia usa la API de topología independiente de Alien Monitor."
+      current_link: "Abrir la referencia de la API de Mesh"
       short_beats: ["La topología es destino", "Los saltos (hops) se encienden en vivo", "El gasto se ve"]
     fr:
       title: "Le maillage (mesh) en 3D"
       punch: Service mesh live — topologie, sauts (hops), dépenses.
       academy_label: Visualisation 3D des données
       demo_label: Ouvrir le dashboard mesh
+      current_note: "Mesh affiche ses agents, tâches et événements. Son API expose /health, /v1/stats, /v1/agents et /v1/activity. L’académie utilise l’API de topologie distincte d’Alien Monitor."
+      current_link: "Ouvrir la référence de l’API Mesh"
       short_beats: ["La topologie est le destin", "Les sauts (hops) s'allument en live", "Les dépenses sont visibles"]
     zh:
       title: "三维看 Mesh"
       punch: 打开在线服务网格 (mesh) — 拓扑、跳 (hop)、花费。
       academy_label: 三维数据可视化
       demo_label: 打开在线 mesh 仪表盘
+      current_note: "Mesh 显示自己的智能体、任务和活动。API 提供 /health、/v1/stats、/v1/agents 和 /v1/activity。学院课程使用 Alien Monitor 独立的拓扑 API。"
+      current_link: "打开 Mesh API 参考"
       short_beats: ["拓扑即命运", "跳 (hop) 实时点亮", "花费可见"]
 
   physics-beats-blackbox:
@@ -560,33 +590,38 @@ lessons:
   pins-on-the-map:
     en:
       title: "Pins on the Live Map"
-      punch: Probe GAIA LIVE relays and ATLAS nearest pin — honesty, not vibes.
+      punch: "Read a signed GAIA weather relay and inspect its source on ATLAS."
       academy_label: GAIA · ATLAS · Sensors
       demo_label: Read a LIVE weather pin
+      current_note: "The weather example is an Open-Meteo relay. The attestation identifies the signed relay reading. Check the ATLAS station’s source and coverage separately."
       short_beats: ["LIVE ≠ SIM", "Allowlist or offline", "Map pins have provenance"]
     ru:
       title: "Пины на живой карте"
-      punch: Живые ретрансляторы GAIA и ближайший пин ATLAS — честность, не вайб.
+      punch: "Прочитайте подписанное показание ретранслятора GAIA и проверьте источник в ATLAS."
       academy_label: GAIA · ATLAS · Датчики
       demo_label: Прочитать LIVE weather pin
+      current_note: "Пример погоды работает через ретранслятор Open-Meteo. Аттестация относится к подписанному показанию ретранслятора. Источник и покрытие станции ATLAS проверяйте отдельно."
       short_beats: ["LIVE ≠ SIM", "Allowlist или offline", "У пинов есть происхождение"]
     es:
       title: "Pines en el mapa live"
-      punch: Relés LIVE de GAIA y pin más cercano en ATLAS — honestidad, no vibe.
+      punch: "Lee una observación firmada de un relé GAIA y consulta su fuente en ATLAS."
       academy_label: GAIA · ATLAS · Sensores
       demo_label: Leer un pin de clima LIVE
+      current_note: "El ejemplo meteorológico usa un relé de Open-Meteo. La atestación identifica la lectura firmada del relé. Comprueba por separado la fuente y cobertura de la estación de ATLAS."
       short_beats: ["LIVE ≠ SIM", "Allowlist o offline", "Los pines tienen procedencia"]
     fr:
       title: "Épingles sur la carte live"
-      punch: Relais LIVE GAIA et pin ATLAS le plus proche — honnêteté, pas de vibe.
+      punch: "Lisez une mesure signée d’un relais GAIA et consultez sa source dans ATLAS."
       academy_label: GAIA · ATLAS · Capteurs
       demo_label: Lire un pin météo LIVE
+      current_note: "L’exemple météo utilise un relais Open-Meteo. L’attestation identifie la mesure signée du relais. Vérifiez séparément la source et la couverture de la station ATLAS."
       short_beats: ["LIVE ≠ SIM", "Allowlist ou offline", "Les pins ont une provenance"]
     zh:
       title: "活地图上的针脚"
-      punch: 探测 GAIA LIVE 中继与 ATLAS 最近针脚 — 诚实，不要 vibe。
+      punch: "读取 GAIA 中继的签名天气数据，并在 ATLAS 中查看其来源。"
       academy_label: GAIA · ATLAS · 传感器
       demo_label: 读取 LIVE 天气针脚
+      current_note: "天气示例使用 Open-Meteo 中继。证明对应中继签名的读数。请单独核对 ATLAS 站点的数据源和覆盖范围。"
       short_beats: ["LIVE ≠ SIM", "允许列表否则离线", "针脚有来源证明"]
 
   hubs-that-knock:
@@ -595,30 +630,40 @@ lessons:
       punch: Well-known → peers → declared vs read — quarantine before trust.
       academy_label: Federation & Peer Hubs
       demo_label: List federated peers
+      current_note: "The public peer list separates approved peers from pending rows. A preview stays out of search and invoke. Observed x402 sellers use a separate catalogue."
+      current_link: "Open the Hub operator entry point"
       short_beats: ["Knock ≠ trust", "Preview is quarantine", "Declared ≠ verified"]
     ru:
       title: "Хабы, которые стучатся"
       punch: Well-known → пиры → declared vs read — карантин до доверия.
       academy_label: Федерация и пир-хабы
       demo_label: Список федеративных пиров
+      current_note: "Публичный список разделяет одобренных пиров и ожидающие заявки. Предпросмотр исключён из поиска и вызова. Наблюдаемые продавцы x402 находятся в отдельном каталоге."
+      current_link: "Открыть раздел для операторов Hub"
       short_beats: ["Стук ≠ trust", "Preview = карантин", "Declared ≠ verified"]
     es:
       title: "Hubs que llaman"
       punch: Well-known → peers → declared vs read — cuarentena antes de confiar.
       academy_label: Federación y peer hubs
       demo_label: Listar peers federados
+      current_note: "La lista pública separa los pares aprobados de las solicitudes pendientes. La vista previa queda fuera de la búsqueda y la invocación. Los vendedores x402 observados tienen un catálogo aparte."
+      current_link: "Abrir la entrada para operadores de Hub"
       short_beats: ["Llamar ≠ confiar", "Preview es cuarentena", "Declared ≠ verified"]
     fr:
       title: "Des hubs qui frappent"
       punch: Well-known → peers → declared vs read — quarantaine avant confiance.
       academy_label: Fédération & peer hubs
       demo_label: Lister les peers fédérés
+      current_note: "La liste publique sépare les pairs approuvés des demandes en attente. L’aperçu reste exclu de la recherche et des appels. Les vendeurs x402 observés ont un catalogue distinct."
+      current_link: "Ouvrir l’entrée pour les opérateurs de Hub"
       short_beats: ["Frapper ≠ faire confiance", "Preview = quarantaine", "Declared ≠ verified"]
     zh:
       title: "敲门的 Hub"
       punch: Well-known → peers → declared vs read — 先隔离再信任。
       academy_label: 联邦与 Peer Hub
       demo_label: 列出联邦 peers
+      current_note: "公开对等节点列表区分已批准的节点与待处理条目。预览不会进入搜索或调用。x402 观测卖家使用单独的目录。"
+      current_link: "打开 Hub 运维入口"
       short_beats: ["敲门 ≠ 信任", "Preview 是隔离区", "Declared ≠ verified"]
 
   dual-orbit-seal:
@@ -627,28 +672,33 @@ lessons:
       punch: Ed25519 + ML-DSA-65 on one receipt — refuse a single orbit.
       academy_label: PQC · Hybrid Signing
       demo_label: Inspect live hybrid signature
+      current_note: "This demo checks the fields in the Hub’s well-known document. In the Academy, verify both signatures against the exact payload and trusted keys."
       short_beats: ["Classical breaks later", "PQ alone breaks interop", "Dual orbits or refuse"]
     ru:
       title: "Печать двух орбит"
       punch: Ed25519 + ML-DSA-65 на одной квитанции — отказ одной орбите.
       academy_label: PQC · Гибридная подпись
       demo_label: Разбор live hybrid signature
+      current_note: "Демо проверяет поля документа well-known Hub. В Академии проверьте обе подписи на точном содержимом и доверенных ключах."
       short_beats: ["Классика сломается позже", "Только PQ ломает interop", "Две орбиты или refuse"]
     es:
       title: "Sello de doble órbita"
       punch: Ed25519 + ML-DSA-65 en un recibo — rechaza una sola órbita.
       academy_label: PQC · Firma híbrida
       demo_label: Inspeccionar firma híbrida live
+      current_note: "Esta demo comprueba los campos del documento well-known del Hub. En la academia, verifica ambas firmas sobre el contenido exacto y con claves de confianza."
       short_beats: ["Lo clásico falla después", "Solo PQ rompe interop", "Doble órbita o refuse"]
     fr:
       title: "Sceau à double orbite"
       punch: Ed25519 + ML-DSA-65 sur un reçu — refuser une seule orbite.
       academy_label: PQC · Signature hybride
       demo_label: Inspecter la signature hybride live
+      current_note: "Cette démo vérifie les champs du document well-known du Hub. À l’académie, vérifiez les deux signatures sur le contenu exact et avec des clés de confiance."
       short_beats: ["Le classique casse plus tard", "PQ seul casse l'interop", "Deux orbites ou refuse"]
     zh:
       title: "双轨道封印"
       punch: 一张收据上的 Ed25519 + ML-DSA-65 — 拒绝单轨道。
       academy_label: PQC · 混合签名
       demo_label: 检查线上混合签名
+      current_note: "此演示检查 Hub 的 well-known 文档字段。请在学院实验中使用确切的载荷和可信密钥验证两种签名。"
       short_beats: ["经典以后会破", "仅 PQ 破坏互通", "双轨道否则拒绝"]

@@ -410,12 +410,11 @@ async function schoolDemo(kind, outEl) {
       const t = await r.text();
       let d = {};
       try { d = JSON.parse(t); } catch (e) { d = {}; }
-      // Say which branch the learner is looking at. A 402 names every way to pay;
-      // the key comes first because it is the one a newcomer can use from here.
+      // Distinguish a successful unpaid call from a payment challenge or other error.
       const note = r.status === 402
         ? schoolText('pay_402', '402 Payment Required — the body lists the ways to pay.')
         : (r.status < 300
-            ? schoolText('pay_ok', 'served free (trial allowance)')
+            ? schoolText('pay_ok', 'served without payment')
             : schoolText('pay_refused', 'the hub refused this call — see the body'));
       const ways = (d.payment_ways || []).slice().sort((a, b) =>
         (a.rail === 'credits' ? -1 : 0) - (b.rail === 'credits' ? -1 : 0));
@@ -471,11 +470,15 @@ async function schoolDemo(kind, outEl) {
         fetch('https://atlas.modelmarket.dev/health').then(r => r.json())
       ]);
       const reading = (inv.output || {}).reading || {};
+      const attestation = (inv.output || {}).attestation || {};
+      if (!inv.ok || !reading.device_id || !attestation.algorithm) {
+        throw new Error('GAIA did not return an attested reading.');
+      }
       outEl.textContent = [
         `GAIA devices=${gh.devices} sim_control=${gh.sim_control}`,
-        `LIVE pin ${reading.device_id} · ${reading.model}`,
+        `relay ${reading.device_id} · ${reading.model}`,
         `values ${JSON.stringify(reading.values || {})}`,
-        `attestation ${(inv.output || {}).attestation?.algorithm || '—'}`,
+        `attestation ${attestation.algorithm}`,
         `ATLAS stations=${ah.stations} gaia=${ah.gaia}`
       ].join('\n');
     } else if (kind === 'federation_peers') {
@@ -484,13 +487,17 @@ async function schoolDemo(kind, outEl) {
         hubFetch('/ai-market/v2/federation/peers').then(r => r.json())
       ]);
       const peers = peersBody.peers || [];
+      const pending = peersBody.pending || [];
       outEl.textContent = [
         `hub ${wk.name} · federated ${wk.federated_capabilities_count}`,
         `peers ${peers.length}`,
         ...peers.slice(0, 6).map(p => {
           const d = p.declared || {};
           return `  ${p.url}\n    status=${p.status} caps=${p.capabilities_count} trust=${p.trust_score}\n    declared=${d.id || '—'}`;
-        })
+        }),
+        `public pending ${pending.length}`,
+        ...pending.slice(0, 6).map(p =>
+          `  ${p.name || p.url}\n    declared=${p.declared_capabilities} preview=${p.preview_capabilities}`)
       ].join('\n');
     } else if (kind === 'hybrid_seal') {
       const wk = await hubFetch('/.well-known/ai-market.json').then(r => r.json());
@@ -500,7 +507,7 @@ async function schoolDemo(kind, outEl) {
         `classical ${sig.algorithm} pk=${(sig.public_key || '').slice(0, 24)}…`,
         `pq ${sig.pq_algorithm} pq_value=${!!sig.pq_value}`,
         `hybrid_envelope ${hybrid}`,
-        hybrid ? 'gate: accept dual orbits' : 'gate: refuse — missing orbit'
+        'Shape check only. The Academy verifies both signatures.'
       ].join('\n');
     } else {
       outEl.textContent = 'Unknown demo: ' + kind;
@@ -1094,6 +1101,8 @@ def lesson_copy(lesson: dict[str, Any], i18n: dict[str, Any], lang: str) -> dict
         "punch": loc.get("punch") or en.get("punch") or lesson.get("punch", ""),
         "academy_label": loc.get("academy_label") or en.get("academy_label") or lesson.get("academy_label", ""),
         "demo_label": loc.get("demo_label") or en.get("demo_label") or lesson.get("demo_label", "Run"),
+        "current_note": loc.get("current_note") or en.get("current_note", ""),
+        "current_link": loc.get("current_link") or en.get("current_link", ""),
         "short_beats": loc.get("short_beats") or en.get("short_beats") or lesson.get("short_beats") or [],
     }
 
@@ -1314,6 +1323,14 @@ def lesson_page(
     path = canon_path(sub)
     meta = U["lesson_meta"].format(order=f"{lesson['order']:02d}", minutes=lesson["minutes"])
     academy_btn = U["academy_btn"].format(label=copy["academy_label"])
+    current_note = ""
+    if copy["current_note"]:
+        current_note = f'<p class="note">{html.escape(copy["current_note"])}</p>'
+    if lesson.get("current_url") and copy["current_link"]:
+        current_note += (
+            f'<p class="note"><a href="{html.escape(lesson["current_url"])}">'
+            f'{html.escape(copy["current_link"])}</a></p>'
+        )
     workshop_btn = ""
     if lesson.get("workshop"):
         workshop_btn = (
@@ -1416,7 +1433,7 @@ def lesson_page(
         <h2>{html.escape(U['try_live'])}</h2>
         <p style="color:var(--muted);margin:0 0 10px;font-size:0.92rem">{html.escape(copy['demo_label'])}</p>
         <button class="btn btn-hot" type="button" id="run-demo">{html.escape(copy['demo_label'])}</button>
-        <pre id="demo-out">{html.escape(U['output_placeholder'])}</pre>
+        <pre id="demo-out">{html.escape(U['output_placeholder'])}</pre>{current_note}
       </div>
       <div class="panel">
         <h2>{html.escape(U['go_deeper'])}</h2>
