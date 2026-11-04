@@ -1068,6 +1068,10 @@ def learn_href(lang: str) -> str:
     return f"{LEARN_BASE}{lang_prefix(lang)}/learn/"
 
 
+def academy_guide_url(folder: str, lang: str) -> str:
+    return f"{learn_href(lang)}{folder}/guide/"
+
+
 def guides_href(lang: str) -> str:
     return f"{LEARN_BASE}{lang_prefix(lang)}/guides/"
 
@@ -1302,7 +1306,7 @@ def lesson_page(
         elif lesson["id"] == SPINE_IDS[-1]:
             cta = U.get("spine_next_publish") or "Academy: publish a capability ↗"
             nav_lessons += (
-                f'<a class="btn btn-primary" href="{html.escape(academy_url("ai-factory-course"))}" '
+                f'<a class="btn btn-primary" href="{html.escape(academy_guide_url("ai-factory-course", lang))}" '
                 f'target="_blank" rel="noopener">{html.escape(cta)}</a>'
             )
     else:
@@ -1439,7 +1443,7 @@ def lesson_page(
         <h2>{html.escape(U['go_deeper'])}</h2>
         <div class="ctas">
           <a class="btn btn-primary" href="{html.escape(colab_url(lesson['id']))}" target="_blank" rel="noopener">{html.escape(U['colab'])}</a>
-          <a class="btn btn-ghost" href="{html.escape(academy_url(lesson['academy']))}" target="_blank" rel="noopener">{html.escape(academy_btn)}</a>
+          <a class="btn btn-ghost" href="{html.escape(academy_guide_url(lesson['academy'], lang))}" target="_blank" rel="noopener">{html.escape(academy_btn)}</a>
           {workshop_btn}
         </div>
         <p class="note">{html.escape(U['colab_note'])}</p>

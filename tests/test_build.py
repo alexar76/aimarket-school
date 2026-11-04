@@ -26,6 +26,7 @@ SCHOOL = Path(__file__).resolve().parents[1]
 BUILD = SCHOOL / "build.py"
 LANGS = ("en", "ru", "es", "fr", "zh")
 CANON = "https://edu.modelmarket.dev"
+LEARN_BASES = {"portal": "https://learn.example.test", "mirror": "https://modeldev.modelmarket.dev"}
 
 # Endpoints the browser demos call through the same-origin bridge. Kept in sync
 # with deploy/nginx/snippets/school-hub-bridge.conf (asserted below).
@@ -78,7 +79,7 @@ def builds(tmp_path_factory) -> dict[str, Path]:
             "SEO_BASE_URL": CANON,
             "SCHOOL_MOUNT": "",
             "SCHOOL_OUT": str(portal_out),
-            "LEARN_BASE": "https://modeldev.modelmarket.dev",
+            "LEARN_BASE": LEARN_BASES["portal"],
         },
     )
 
@@ -88,7 +89,7 @@ def builds(tmp_path_factory) -> dict[str, Path]:
         check=True,
         capture_output=True,
         text=True,
-        env={**env_common, "SCHOOL_OUT": str(mirror_out)},
+        env={**env_common, "SCHOOL_OUT": str(mirror_out), "LEARN_BASE": LEARN_BASES["mirror"]},
     )
     return {"portal": portal_out, "mirror": mirror_out, "src": src}
 
@@ -296,10 +297,23 @@ def test_pages_carry_working_demo_and_deep_links(builds, lessons):
     page = (builds["portal"] / lessons[0]["id"] / "index.html").read_text(encoding="utf-8")
     assert 'id="run-demo"' in page
     assert "colab.research.google.com" in page
-    assert "alexar76.github.io/aimarket-courses" in page
     assert "__HUB_PUBLIC__" not in page  # placeholders must be substituted
     assert "__HUB_PROXY__" not in page
     assert 'window.SCHOOL_I18N = {' in page
+
+
+def test_lesson_links_use_the_localized_first_party_academy_guide(builds, lessons):
+    for site, base in LEARN_BASES.items():
+        for lang in LANGS:
+            prefix = f"/{lang}" if lang != "en" else ""
+            root = builds[site] / prefix.lstrip("/")
+            if site == "mirror":
+                root /= "school"
+            for lesson in lessons:
+                page = (root / lesson["id"] / "index.html").read_text(encoding="utf-8")
+                assert f'href="{base}{prefix}/learn/{lesson["academy"]}/guide/"' in page
+                if lesson["id"] == "poison-check":
+                    assert f'href="{base}{prefix}/learn/ai-factory-course/guide/"' in page
 
 
 def test_demo_prefers_the_same_origin_bridge(builds):
