@@ -296,7 +296,7 @@ def test_only_the_canonical_site_ships_robots_and_sitemap(builds, lessons):
 def test_pages_carry_working_demo_and_deep_links(builds, lessons):
     page = (builds["portal"] / lessons[0]["id"] / "index.html").read_text(encoding="utf-8")
     assert 'id="run-demo"' in page
-    assert "colab.research.google.com" in page
+    assert re.search(r'href="https://colab\.research\.google\.com/', page)
     assert "__HUB_PUBLIC__" not in page  # placeholders must be substituted
     assert "__HUB_PROXY__" not in page
     assert 'window.SCHOOL_I18N = {' in page
